@@ -1,0 +1,26 @@
+{
+  "probeIntervalSeconds": 60,
+  "probePath": "/_/ping",
+  "urlListFetch": {
+    "url": "https://simple.api",
+    "retries": 3,
+    "timeoutMs": 10000,
+    "signSecretKey": "",
+    "fetcher": "default",
+    "parser": "routing-config"
+  },
+  "urlCategories": [
+    {
+      "type": "vod_domain",
+      "defaultUrls": [],
+      "timeoutMs": 5000,
+      "strategy": "ping"
+    },
+    {
+      "type": "live_domain",
+      "defaultUrls": [],
+      "timeoutMs": 5000,
+      "strategy": "ping"
+    }
+  ]
+}

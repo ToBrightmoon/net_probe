@@ -1,0 +1,24 @@
+# Build
+build/
+out/
+cmake-build-*/
+*.user
+*.suo
+.vs/
+.vscode/
+*.vcxproj.user
+
+# vcpkg (optional: ignore if you commit vcpkg)
+# vcpkg_installed/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config (keep example, ignore real secrets)
+config.json
+!config.example.json
