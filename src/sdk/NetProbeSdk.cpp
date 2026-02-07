@@ -82,9 +82,26 @@ namespace net_probe
 
     std::string NetProbeSdk::getBestUrl(const std::string &category, const std::string &excludeUrl)
     {
+        if (!excludeUrl.empty())
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            degradedUrls_.insert(excludeUrl);
+        }
         auto urls = speedProbe_.getBestUrls(category, excludeUrl);
         if (urls.empty()) return {};
-        return urls.front();
+        std::string chosen;
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            for (const auto &u : urls)
+            {
+                if (degradedUrls_.find(u) == degradedUrls_.end())
+                {
+                    chosen = u;
+                    break;
+                }
+            }
+        }
+        return chosen.empty() ? urls.front() : chosen;
     }
 
     void NetProbeSdk::setUrlListFetcher(std::unique_ptr<IUrlListFetcher> fetcher)
@@ -170,6 +187,11 @@ namespace net_probe
                     break;
                 }
             }
+        }
+        // Clear degraded set after each probe round so next round is unbiased
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            degradedUrls_.clear();
         }
     }
 } // namespace net_probe

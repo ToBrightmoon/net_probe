@@ -3,6 +3,7 @@
 #include <memory>
 #include <mutex>
 #include <string>
+#include <unordered_set>
 #include "common/ErrorCode.h"
 #include "config/ConfigLoader.h"
 #include "fetcher/IUrlListFetcher.h"
@@ -48,6 +49,7 @@ namespace net_probe
         Timer probeTimer_;
         std::mutex mutex_;
         ParsedUrlList currentUrlList_;
+        std::unordered_set<std::string> degradedUrls_;  // URLs to deprioritise until next probe round
         bool running_{false};
     };
 } // namespace net_probe

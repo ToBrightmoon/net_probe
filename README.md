@@ -73,7 +73,7 @@ if (sdk.start("config.json") != net_probe::ErrorCode::kOk) return 1;
 // 获取该类型下当前最优 URL（不排除任何地址）
 std::string best = sdk.getBestUrl("static", "");
 
-// 获取最优 URL，但排除用户不想要的地址
+// 获取最优 URL，但排除用户不想要的地址（该 URL 会进入降级列表，本周期内优先返回其他节点）
 best = sdk.getBestUrl("api", "https://api-a.example.com");
 
 sdk.stop();
